@@ -32,7 +32,7 @@ const HexLogo = ({ size = 36 }: { size?: number }) => (
 
 const NAV_LINKS = ['Our Story', 'Locations', 'Menu', 'Contact'] as const;
 
-export default function Nav() {
+export default function Nav({ onOpenBooking }: { onOpenBooking?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -81,12 +81,12 @@ export default function Nav() {
               {link}
             </a>
           ))}
-          <a
-            href="#contact"
+          <button
+            onClick={onOpenBooking}
             className="font-label text-[11px] uppercase tracking-[0.2em] px-5 py-2.5 border border-honey-accent text-honey-accent hover:bg-honey-accent hover:text-white transition-all duration-300"
           >
             Book a Table
-          </a>
+          </button>
         </div>
 
         {/* ── Hamburger ── */}
@@ -132,13 +132,12 @@ export default function Nav() {
               {link}
             </a>
           ))}
-          <a
-            href="#contact"
+          <button
             className="font-label text-[11px] uppercase tracking-[0.2em] px-5 py-3 border border-honey-accent text-honey-accent text-center hover:bg-honey-accent hover:text-white transition-all duration-300 mt-2"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => { setMenuOpen(false); onOpenBooking?.(); }}
           >
             Book a Table
-          </a>
+          </button>
         </div>
       </div>
     </nav>

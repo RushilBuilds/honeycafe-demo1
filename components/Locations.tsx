@@ -62,7 +62,7 @@ const tileVariants = {
   visible:  { opacity: 1, y: 0,  scale: 1, transition: { duration: 0.65, ease: EASE } },
 };
 
-function LocationCard({ loc }: { loc: Location }) {
+function LocationCard({ loc, onOpenBooking }: { loc: Location; onOpenBooking?: () => void }) {
   return (
     <motion.article
       variants={tileVariants}
@@ -112,12 +112,12 @@ function LocationCard({ loc }: { loc: Location }) {
 
         {/* Links */}
         <div className="flex gap-6 pt-1">
-          <a
-            href="#contact"
+          <button
+            onClick={onOpenBooking}
             className="font-label text-[11px] uppercase tracking-[0.18em] text-honey-accent hover:underline underline-offset-4 transition-all duration-200"
           >
             Book a Table →
-          </a>
+          </button>
           <a
             href="#menu"
             className="font-label text-[11px] uppercase tracking-[0.18em] text-honey-accent hover:underline underline-offset-4 transition-all duration-200"
@@ -130,7 +130,7 @@ function LocationCard({ loc }: { loc: Location }) {
   );
 }
 
-export default function Locations() {
+export default function Locations({ onOpenBooking }: { onOpenBooking?: () => void }) {
   return (
     <section id="locations" className="py-28 md:py-40 px-6 bg-honey-surface">
       <div className="max-w-6xl mx-auto">
@@ -163,7 +163,7 @@ export default function Locations() {
           viewport={{ once: true, margin: '-60px' }}
         >
           {LOCATIONS.map((loc) => (
-            <LocationCard key={loc.number} loc={loc} />
+            <LocationCard key={loc.number} loc={loc} onOpenBooking={onOpenBooking} />
           ))}
         </motion.div>
       </div>

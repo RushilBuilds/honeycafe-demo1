@@ -23,7 +23,7 @@ const FOOTER_LOCATIONS = [
   { name: 'Glendowie', addr: '3 Roberta Avenue, Glendowie' },
 ];
 
-export default function Footer() {
+export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }) {
   return (
     <footer id="contact" className="bg-honey-surface border-t-2 border-honey-accent">
       {/* ── Main 3-column grid ── */}
@@ -50,13 +50,13 @@ export default function Footer() {
             &amp; brunch, served with warmth and intention.
           </p>
 
-          {/* Social / booking CTA */}
-          <a
-            href="#"
+          {/* Booking CTA */}
+          <button
+            onClick={onOpenBooking}
             className="inline-block font-label text-[11px] uppercase tracking-[0.2em] px-5 py-3 border border-honey-accent text-honey-accent hover:bg-honey-accent hover:text-white transition-all duration-300 mt-2"
           >
             Book a Table
-          </a>
+          </button>
         </div>
 
         {/* Column 2 — Locations */}

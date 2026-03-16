@@ -7,7 +7,7 @@ import HoneycombBg from './HoneycombBg';
 /* Shared ease curve */
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function Hero() {
+export default function Hero({ onOpenBooking }: { onOpenBooking?: () => void }) {
   const heroRef = useRef<HTMLElement>(null);
 
   /* Scroll progress: 0 = hero top at viewport top, 1 = hero bottom at viewport top */
@@ -110,12 +110,12 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.9, ease: EASE }}
           >
-            <a
-              href="#locations"
+            <button
+              onClick={onOpenBooking}
               className="font-label text-[11px] uppercase tracking-[0.2em] px-8 py-4 border border-honey-accent text-honey-accent hover:bg-honey-accent hover:text-white transition-all duration-300"
             >
-              Find a Location
-            </a>
+              Book a Table
+            </button>
             <a
               href="#menu"
               className="font-label text-[11px] uppercase tracking-[0.2em] px-8 py-4 border border-honey-border text-honey-muted hover:border-honey-accent hover:text-honey-accent transition-all duration-300"
